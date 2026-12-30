@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Listen to songs with ultra-fast streaming and crystal clear audio on Melodrift 🎵">
   <meta name="twitter:image" content="https://melodrift.rajeevupadhyay.com/images/melodrift.png">
   <meta name="theme-color" content="#FF5F1F">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://melodrift-api.vercel.app https://melodrift.softcorpllc.workers.dev; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://melodrift-api.vercel.app https://melodrift.softcorpllc.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="/style.css">
@@ -168,33 +168,54 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const songId = params.get('id') || '';
-    let title = params.get('title') || '';
-    let artist = params.get('artist') || '';
+    const songId = (params.get('id') || '').slice(0, 128);
+    let title = (params.get('title') || '').slice(0, 120);
+    let artist = (params.get('artist') || '').slice(0, 120);
     let art = params.get('art') || '';
 
-    function updateUI(sTitle, sArtist, sArt) {
-      document.getElementById('trackTitle').textContent = sTitle || 'Selected Track';
-      document.getElementById('trackArtist').textContent = sArtist || 'Melodrift Music';
-      document.title = `${sTitle || 'Track'} - ${sArtist || 'Melodrift'} | Melodrift`;
+    const ALLOWED_ART_HOSTS = [
+      'saavncdn.com',
+      'mzstatic.com',
+      'googleusercontent.com',
+      'ytimg.com',
+      'ggpht.com',
+      'i.scdn.co',
+      'melodrift.rajeevupadhyay.com',
+    ];
 
-      if (sArt) {
+    function isAllowedArtUrl(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl);
+        if (parsed.protocol !== 'https:') return false;
+        const host = parsed.hostname.toLowerCase();
+        return ALLOWED_ART_HOSTS.some((d) => host === d || host.endsWith('.' + d));
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateUI(sTitle, sArtist, sArt) {
+      const safeTitle = (sTitle || 'Selected Track').slice(0, 120);
+      const safeArtist = (sArtist || 'Melodrift Music').slice(0, 120);
+      document.getElementById('trackTitle').textContent = safeTitle;
+      document.getElementById('trackArtist').textContent = safeArtist;
+      document.title = `${safeTitle} - ${safeArtist} | Melodrift`;
+
+      if (sArt && isAllowedArtUrl(sArt)) {
         try {
           const parsedUrl = new URL(sArt);
-          if (parsedUrl.protocol === 'https:') {
-            const artBox = document.getElementById('artBox');
-            artBox.style.padding = '0';
-            artBox.style.overflow = 'hidden';
-            const img = document.createElement('img');
-            img.src = parsedUrl.href;
-            img.alt = sTitle || 'Album Art';
-            img.style.width = '100%';
-            img.style.height = '100%';
-            img.style.objectFit = 'cover';
-            img.style.borderRadius = '24px';
-            img.referrerPolicy = 'no-referrer';
-            artBox.replaceChildren(img);
-          }
+          const artBox = document.getElementById('artBox');
+          artBox.style.padding = '0';
+          artBox.style.overflow = 'hidden';
+          const img = document.createElement('img');
+          img.src = parsedUrl.href;
+          img.alt = safeTitle;
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '24px';
+          img.referrerPolicy = 'no-referrer';
+          artBox.replaceChildren(img);
         } catch (_) {}
       }
 
