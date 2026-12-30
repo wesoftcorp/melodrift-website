@@ -1297,6 +1297,130 @@ a {
   user-select: none;
 }
 
+/* ── Contact Page ─────────────────────────────────────────────────────── */
+.contact-page {
+  max-width: 980px;
+  padding: 64px 24px 96px;
+}
+
+.contact-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 48px;
+}
+
+.contact-title {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.contact-subtitle {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.contact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.contact-card-company {
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.contact-card-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(0, 210, 255, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  margin-bottom: 16px;
+}
+
+.contact-card-badge.company-badge {
+  background: rgba(255, 95, 31, 0.12);
+  color: #FF8A4C;
+  border-color: rgba(255, 95, 31, 0.28);
+}
+
+.contact-card h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.contact-card-desc {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.contact-detail-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.contact-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.contact-value {
+  font-weight: 700;
+}
+
+.contact-email-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+[data-theme="light"] .contact-detail-box {
+  background: rgba(0, 112, 243, 0.04);
+}
+
+[data-theme="light"] .contact-card-badge.company-badge {
+  color: #C2410C;
+  background: rgba(255, 95, 31, 0.08);
+}
+
 /* ── Policy Compliance Notice ─────────────────────────────────────────── */
 .policy-notice {
   background: rgba(14, 20, 32, 0.6);
