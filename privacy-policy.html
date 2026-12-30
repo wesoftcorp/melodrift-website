@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="stylesheet" href="/style.css?v=2.1">
+  <link rel="stylesheet" href="/style.css?v=2.6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,12 +31,12 @@
 
   <main class="container" style="max-width: 800px; padding: 60px 24px;">
     <h1 style="font-size: 40px; font-weight: 900; margin-bottom: 8px;">Privacy Policy</h1>
-    <p style="color: var(--text-muted); margin-bottom: 40px;">Last updated: September 2, 2026</p>
+    <p style="color: var(--text-muted); margin-bottom: 40px;">Last updated: December 30, 2026</p>
 
     <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; line-height: 1.8;">
       <h2 style="font-size: 22px; margin-bottom: 12px; color: var(--primary);">1. Overview</h2>
       <p style="margin-bottom: 24px; color: var(--text-muted);">
-        Melodrift ("we", "our", or "the app") is committed to protecting your privacy. This policy outlines how information is collected, used, and safeguarded when using the Melodrift application on Android, Windows, and web platforms. Melodrift is an independent music streaming client and audio player designed with a privacy-first approach.
+        Melodrift ("we", "our", or "the app") is committed to protecting your privacy. This policy outlines how information is collected, used, and safeguarded when using the Melodrift application on Android, Windows, Amazon Fire TV, and web platforms. Melodrift is an independent music streaming client and audio player designed with a privacy-first approach.
       </p>
 
       <h2 style="font-size: 22px; margin-bottom: 12px; color: var(--primary);">2. Information We Collect</h2>
@@ -61,6 +61,11 @@
       <h2 style="font-size: 22px; margin-bottom: 12px; color: var(--primary);">5. Online Discovery & Metadata</h2>
       <p style="margin-bottom: 24px; color: var(--text-muted);">
         Melodrift communicates with public online media indexes and metadata providers to search for audio content, display album artwork, and stream playback tracks.
+      </p>
+
+      <h2 id="fire-tv" style="font-size: 22px; margin-bottom: 12px; color: var(--primary);">5A. Amazon Fire TV Edition (Melodrift TV)</h2>
+      <p style="margin-bottom: 24px; color: var(--text-muted);">
+        The dedicated Amazon Fire TV build (<code>com.melodrift.firetv</code>) requires <strong>no account or login</strong>, disables Google Sign-In and cloud sync, and does <strong>not</strong> initialize Firebase Analytics, Firebase Crashlytics, Google Play Services, or any advertising/tracking SDKs. Preferences, playlists, listening history, and local play counts remain strictly on-device. Only user-entered search terms and content identifiers are transmitted over HTTPS to fetch music, podcasts, artwork, and lyrics. Location permissions are not requested.
       </p>
 
       <h2 style="font-size: 22px; margin-bottom: 12px; color: var(--primary);">6. Data Deletion & Retention</h2>

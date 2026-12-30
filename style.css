@@ -1175,9 +1175,9 @@ a {
 
 .download-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 24px;
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 40px auto 0;
 }
 
@@ -1251,6 +1251,50 @@ a {
   line-height: 1.6;
   margin-bottom: 26px;
   flex-grow: 1;
+}
+
+.download-card.firetv-card {
+  border-color: rgba(255, 95, 31, 0.42);
+  background: linear-gradient(180deg, rgba(255, 95, 31, 0.08) 0%, #0D121F 60%);
+}
+
+.download-card.firetv-card:hover {
+  border-color: rgba(255, 95, 31, 0.72);
+  box-shadow: 0 16px 40px rgba(255, 95, 31, 0.16);
+}
+
+.download-tag.firetv-tag {
+  background: linear-gradient(135deg, #FF5F1F 0%, #FF8A4C 100%);
+  color: #050811;
+}
+
+.download-card-icon.firetv-icon {
+  background: rgba(255, 95, 31, 0.1);
+  border-color: rgba(255, 95, 31, 0.28);
+}
+
+.btn-firetv-hero {
+  border-color: rgba(255, 95, 31, 0.35);
+}
+
+.btn-firetv-hero:hover {
+  border-color: #FF5F1F;
+}
+
+.btn-firetv-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #FF9466;
+  background: rgba(255, 95, 31, 0.12);
+  border: 1px solid rgba(255, 95, 31, 0.35);
+  cursor: default;
+  user-select: none;
 }
 
 /* ── Policy Compliance Notice ─────────────────────────────────────────── */
@@ -1928,6 +1972,22 @@ kbd.shortcut-key {
   background: linear-gradient(180deg, rgba(0, 112, 243, 0.06) 0%, #FFFFFF 60%);
   border-color: var(--primary);
   box-shadow: 0 16px 40px rgba(0, 112, 243, 0.14);
+}
+
+[data-theme="light"] .download-card.firetv-card {
+  background: linear-gradient(180deg, rgba(255, 95, 31, 0.06) 0%, #FFFFFF 60%);
+  border-color: rgba(255, 95, 31, 0.35);
+}
+
+[data-theme="light"] .download-card-icon.firetv-icon {
+  background: rgba(255, 95, 31, 0.08);
+  border-color: rgba(255, 95, 31, 0.25);
+}
+
+[data-theme="light"] .btn-firetv-soon {
+  color: #C2410C;
+  background: rgba(255, 95, 31, 0.08);
+  border-color: rgba(255, 95, 31, 0.32);
 }
 
 [data-theme="light"] .download-card-icon {
