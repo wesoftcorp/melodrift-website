@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'none';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="stylesheet" href="/style.css?v=2.7">
+  <link rel="stylesheet" href="/style.css?v=2.8">
   <script>
     (function() {
       try {
@@ -43,6 +43,13 @@
         <a href="contact.html" style="color: var(--primary);">Contact</a>
         <a href="index.html#download" class="btn-nav">Download</a>
       </nav>
+      <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -130,5 +137,13 @@
     </div>
   </footer>
 
+  <script>
+    function toggleMobileMenu(btn) {
+      var header = btn.closest('.site-header');
+      if (!header) return;
+      var open = header.classList.toggle('menu-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  </script>
 </body>
 </html>
